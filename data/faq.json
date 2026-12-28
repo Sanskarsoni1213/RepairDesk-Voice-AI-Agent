@@ -1,0 +1,8 @@
+[
+  {"id":"FAQ-01","questions":["what is the inspection fee","visit charge","inspection fee","visit fee","जांच शुल्क कितना है","visiting charge kitna hai"],"answer":"The fictional standard inspection/visit fee is ₹199. Parts and repairs are extra and quoted only after diagnosis."},
+  {"id":"FAQ-02","questions":["which appliances do you repair","what appliances","किन उपकरणों की मरम्मत","appliances supported"],"answer":"Our mock service supports refrigerators, washing machines, air conditioners and microwaves."},
+  {"id":"FAQ-03","questions":["can i pay by upi","payment methods","upi payment","भुगतान कैसे करें"],"answer":"In this simulation, UPI or cash can be used after the service visit."},
+  {"id":"FAQ-04","questions":["what are your working hours","service hours","किस समय काम करते हैं"],"answer":"Mock service hours are 09:00 to 18:00 local time."},
+  {"id":"FAQ-05","questions":["can i cancel a visit","cancellation policy","visit cancel","बुकिंग रद्द"],"answer":"A customer can cancel tomorrow's visit; the slot may then be offered to a waiting customer."},
+  {"id":"PRICE-01","questions":["how much is filter cleaning","filter cleaning cost","फिल्टर सफाई शुल्क"],"answer":"Mock price for basic AC filter cleaning is ₹299, excluding parts and inspection."}
+]
