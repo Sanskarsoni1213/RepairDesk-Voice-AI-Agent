@@ -1,0 +1,53 @@
+name: RepairDesk validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Start real PostgreSQL and MongoDB
+        run: docker compose up -d --wait
+      - name: Run complete tests against both servers
+        env:
+          RUN_DB_TESTS: '1'
+          LANGSMITH_TRACING: 'false'
+        run: python -m pytest -q
+      - name: Run database-backed mock call batch
+        run: python main.py --storage db --output artifacts/db_run.json
+      - name: Publish synthetic LangSmith traces
+        if: always()
+        env:
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LANGSMITH_ENDPOINT: https://aws.api.smith.langchain.com
+          LANGSMITH_AGENT_ID: repairdesk-voice-ai
+          LANGSMITH_AGENT_ENVIRONMENT: local
+          LANGSMITH_TRACING: 'false'
+        run: |
+          if [ -z "$LANGSMITH_API_KEY" ]; then
+            echo 'No tracing key configured; hosted traces not generated.'
+            exit 1
+          fi
+          python -m scripts.trace_examples --share
+          cat artifacts/traces/share_links.json
+          cat artifacts/traces/share_links.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: repairdesk-validation
+          path: |
+            artifacts/db_run.json
+            artifacts/traces/share_links.json
+          retention-days: 1
+      - name: Shut down demo databases
+        if: always()
+        run: docker compose down -v
