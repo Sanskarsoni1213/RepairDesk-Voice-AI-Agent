@@ -1,0 +1,17 @@
+V01 | human_review | Invalid key; retain reservation, do not dispatch until human follow-up.
+V02 | human_review | No answer; retain reservation, do not dispatch until human follow-up.
+V03 | cancelled    | Customer cancelled tomorrow's visit; free the original slot.
+V04 | human_review | Customer gave an ambiguous time; do not guess or dispatch.
+V05 | human_review | Requested slot is full; preserve old reservation and offer human alternatives.
+V06 | human_review | Urgent safety report; stop using appliance if safe and route to trained human immediately.
+V07 | human_review | FAQ has no grounded answer; retain reservation and route question to human.
+V08 | opt_out      | Respect do-not-call; suppress future automated contact and route existing booking to human.
+V09 | confirmed    | Customer confirmed original time and supplied required details.
+V10 | cancelled    | Customer cancelled tomorrow's visit; free the original slot.
+
+TOMORROW'S SCHEDULE
+T1 16:00 | Neel | waitlist_reserved
+T3 09:00 | Vani | waitlist_reserved
+T3 14:00 | Kavya | confirmed
+
+Saved artifacts/run.json

@@ -1,0 +1,17 @@
+{
+  "streamlit_app_test": true,
+  "exceptions": 0,
+  "metrics": {
+    "Calls logged": "10",
+    "Human queues": "7",
+    "Confirmed dispatch": "1",
+    "Waitlist reserved": "2"
+  },
+  "tabs": [
+    "Call results",
+    "Technician schedule",
+    "Human queue",
+    "FAQ / JSON",
+    "DB evidence"
+  ]
+}

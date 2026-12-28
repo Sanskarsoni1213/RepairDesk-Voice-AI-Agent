@@ -1,0 +1,18 @@
+{
+  "model_mode": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "synthetic_request": {
+    "choice": "confirm",
+    "response": "AC ठंडा नहीं कर रहा; landmark: मंदिर के पास; 2 PM"
+  },
+  "result": {
+    "appliance_problem": "AC ठंडा नहीं कर रहा",
+    "landmark": "मंदिर के पास",
+    "preferred_slot": "14:00",
+    "intent": "confirm",
+    "urgent": false,
+    "ambiguous_time": false,
+    "question": null,
+    "language": "mixed"
+  }
+}

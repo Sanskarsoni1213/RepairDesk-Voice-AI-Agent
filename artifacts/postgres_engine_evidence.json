@@ -1,0 +1,39 @@
+{
+  "engine": "PGlite (actual PostgreSQL WASM engine, not network server)",
+  "version": "PostgreSQL 19.0 (PGlite 0.6.4) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "service_date": "2026-12-29",
+  "calls_logged": 10,
+  "schedule": [
+    {
+      "technician_id": "T1",
+      "slot": "16:00:00",
+      "customer_id": "W02",
+      "visit_id": "WL-W02",
+      "status": "waitlist_reserved",
+      "reason": "FIFO match to explicitly freed slot; follow-up confirmation required."
+    },
+    {
+      "technician_id": "T3",
+      "slot": "09:00:00",
+      "customer_id": "W01",
+      "visit_id": "WL-W01",
+      "status": "waitlist_reserved",
+      "reason": "FIFO match to explicitly freed slot; follow-up confirmation required."
+    },
+    {
+      "technician_id": "T3",
+      "slot": "14:00:00",
+      "customer_id": "C09",
+      "visit_id": "V09",
+      "status": "confirmed",
+      "reason": "Customer confirmed original time and supplied required details."
+    }
+  ],
+  "duplicateRejected": true,
+  "sqlstate": "23505",
+  "optedOut": [
+    {
+      "customer_id": "C08"
+    }
+  ]
+}
