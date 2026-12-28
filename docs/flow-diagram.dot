@@ -1,0 +1,24 @@
+digraph workflow {
+  graph [rankdir=TB,bgcolor="#f7fbff",pad=".28",nodesep=".38",ranksep=".46",fontname="DejaVu Sans",label="REPAIRDESK | SIMULATED AGENT FLOW",labelloc="t",fontsize="20"];
+  node [shape=box,style="rounded,filled",fillcolor="#ffffff",color="#9bb7ce",fontname="DejaVu Sans",fontsize=12,margin=".18,.12"];
+  edge [fontname="DejaVu Sans",fontsize=10,color="#718ba0",arrowsize=.8];
+  start [label="10 mock bookings\n3 technicians · 4 waiting",shape=ellipse,fillcolor="#dceafc"];
+  call [label="01 CALLING AGENT\nCapture key (1 | 2 | 3 | other | no answer)\nRecord prompt and response"];
+  details [label="02 DETAIL AGENT\nLangChain prompt + typed JSON\nHindi / English → problem, landmark, time"];
+  rag [label="FAQ retrieval\nTF-IDF / cosine similarity\nGrounded answer or abstain",fillcolor="#e4f2ff"];
+  decision [label="03 DECISION AGENT\nValidate safety, consent, intent, exact slot\nApply deterministic reservation rules",fillcolor="#dcefe8"];
+  human [label="HUMAN HANDOFF\nUrgent, unclear, no answer, invalid, full, opt-out\nHold reservation; no dispatch",fillcolor="#fde7db"];
+  ledger [label="Reservation ledger\nConfirm / release / reschedule\nAfter calls: FIFO waiting list → schedule",fillcolor="#e0edf9"];
+  pg [label="PostgreSQL\nCustomers, visits, slots, responses\nUNIQUE (date, tech, slot)",shape=cylinder];
+  mg [label="MongoDB\nTranscript, JSON, FAQ, decisions\nHuman handoff index",shape=cylinder];
+  trace [label="LangSmith\nSuccess and injected failure traces",fillcolor="#f1e8fa"];
+  start -> call;
+  call -> details [label="1 or 3"];
+  call -> decision [label="2 / invalid / no reply / suppressed"];
+  details -> rag;
+  rag -> decision;
+  decision -> human [label="escalate"];
+  decision -> ledger [label="normal route"];
+  human -> ledger [label="exclude from dispatch"];
+  ledger -> pg; ledger -> mg; ledger -> trace [style=dashed,label="observability"];
+}
