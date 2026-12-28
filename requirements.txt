@@ -1,0 +1,13 @@
+langgraph>=1,<2
+langchain>=1,<2
+langchain-google-genai>=3,<5
+langsmith>=0.4,<1
+psycopg[binary]>=3.2,<4
+pymongo>=4.10,<5
+streamlit>=1.40,<2
+python-dotenv>=1,<2
+scikit-learn>=1.5,<2
+pydantic>=2.9,<3
+pytest>=8,<10
+mongomock>=4.1,<5
+socksio>=1,<2
