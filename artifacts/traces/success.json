@@ -1,0 +1,345 @@
+{
+  "id": "01a2bd78-bc20-7e33-8c5f-5a4d39230f84",
+  "trace_id": "01a2bd78-bc20-7e33-8c5f-5a4d39230f84",
+  "parent_run_id": null,
+  "name": "repair-agent-success",
+  "run_type": "chain",
+  "start_time": "2026-12-28T16:25:36.032293+00:00",
+  "end_time": "2026-12-28T16:25:36.045640+00:00",
+  "inputs": {
+    "visit": {
+      "visit_id": "V09",
+      "customer_id": "C09",
+      "customer_name": "Kavya",
+      "technician_id": "T3",
+      "slot": "14:00",
+      "appliance": "AC"
+    },
+    "call": {
+      "choice": "1",
+      "response": "AC ठंडा नहीं कर रहा; landmark: मंदिर के पास; 2 PM",
+      "case": null,
+      "suppressed": false
+    }
+  },
+  "outputs": {
+    "visit": {
+      "visit_id": "V09",
+      "customer_id": "C09",
+      "customer_name": "Kavya",
+      "technician_id": "T3",
+      "slot": "14:00",
+      "appliance": "AC"
+    },
+    "call": {
+      "choice": "1",
+      "response": "AC ठंडा नहीं कर रहा; landmark: मंदिर के पास; 2 PM",
+      "case": null,
+      "suppressed": false
+    },
+    "call_choice": "confirm",
+    "messages": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thank you. I'll collect a few details before confirming."
+      },
+      {
+        "speaker": "agent",
+        "text": "Please tell me the appliance problem, nearest landmark, and exact preferred time (09:00 / 11:00 / 14:00 / 16:00). Hindi or English is fine."
+      },
+      {
+        "speaker": "customer",
+        "text": "AC ठंडा नहीं कर रहा; landmark: मंदिर के पास; 2 PM"
+      },
+      {
+        "speaker": "agent",
+        "text": "Customer confirmed original time and supplied required details."
+      }
+    ],
+    "route": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent"
+    ],
+    "details": {
+      "appliance_problem": "AC ठंडा नहीं कर रहा",
+      "landmark": "मंदिर के पास",
+      "preferred_slot": "14:00",
+      "intent": "confirm",
+      "urgent": false,
+      "ambiguous_time": false,
+      "question": null,
+      "language": "mixed"
+    },
+    "faq": {},
+    "extraction_mode": "offline",
+    "outcome": {
+      "visit_id": "V09",
+      "customer_id": "C09",
+      "decision": "confirmed",
+      "reason": "Customer confirmed original time and supplied required details.",
+      "technician_id": "T3",
+      "slot": "14:00",
+      "human_handoff": false,
+      "opted_out": false,
+      "faq_answer": null
+    }
+  },
+  "error": null,
+  "metadata": {},
+  "children": [
+    {
+      "id": "01a2bd78-bc27-75a3-af0e-1210079bbd73",
+      "trace_id": "01a2bd78-bc20-7e33-8c5f-5a4d39230f84",
+      "parent_run_id": "01a2bd78-bc20-7e33-8c5f-5a4d39230f84",
+      "name": "calling_agent",
+      "run_type": "chain",
+      "start_time": "2026-12-28T16:25:36.039839+00:00",
+      "end_time": "2026-12-28T16:25:36.042067+00:00",
+      "inputs": {
+        "visit": {
+          "visit_id": "V09",
+          "customer_id": "C09",
+          "customer_name": "Kavya",
+          "technician_id": "T3",
+          "slot": "14:00",
+          "appliance": "AC"
+        },
+        "call": {
+          "choice": "1",
+          "response": "AC ठंडा नहीं कर रहा; landmark: मंदिर के पास; 2 PM",
+          "case": null,
+          "suppressed": false
+        }
+      },
+      "outputs": {
+        "call_choice": "confirm",
+        "messages": [
+          {
+            "speaker": "agent",
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "speaker": "agent",
+            "text": "Thank you. I'll collect a few details before confirming."
+          }
+        ],
+        "route": [
+          "calling_agent"
+        ]
+      },
+      "error": null,
+      "metadata": {},
+      "children": []
+    },
+    {
+      "id": "01a2bd78-bc2a-7188-a25d-08086d4d4e35",
+      "trace_id": "01a2bd78-bc20-7e33-8c5f-5a4d39230f84",
+      "parent_run_id": "01a2bd78-bc20-7e33-8c5f-5a4d39230f84",
+      "name": "detail_agent",
+      "run_type": "chain",
+      "start_time": "2026-12-28T16:25:36.042088+00:00",
+      "end_time": "2026-12-28T16:25:36.045295+00:00",
+      "inputs": {
+        "visit": {
+          "visit_id": "V09",
+          "customer_id": "C09",
+          "customer_name": "Kavya",
+          "technician_id": "T3",
+          "slot": "14:00",
+          "appliance": "AC"
+        },
+        "call": {
+          "choice": "1",
+          "response": "AC ठंडा नहीं कर रहा; landmark: मंदिर के पास; 2 PM",
+          "case": null,
+          "suppressed": false
+        },
+        "call_choice": "confirm",
+        "messages": [
+          {
+            "speaker": "agent",
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "speaker": "agent",
+            "text": "Thank you. I'll collect a few details before confirming."
+          }
+        ],
+        "route": [
+          "calling_agent"
+        ]
+      },
+      "outputs": {
+        "details": {
+          "appliance_problem": "AC ठंडा नहीं कर रहा",
+          "landmark": "मंदिर के पास",
+          "preferred_slot": "14:00",
+          "intent": "confirm",
+          "urgent": false,
+          "ambiguous_time": false,
+          "question": null,
+          "language": "mixed"
+        },
+        "faq": {},
+        "messages": [
+          {
+            "speaker": "agent",
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "speaker": "agent",
+            "text": "Thank you. I'll collect a few details before confirming."
+          },
+          {
+            "speaker": "agent",
+            "text": "Please tell me the appliance problem, nearest landmark, and exact preferred time (09:00 / 11:00 / 14:00 / 16:00). Hindi or English is fine."
+          },
+          {
+            "speaker": "customer",
+            "text": "AC ठंडा नहीं कर रहा; landmark: मंदिर के पास; 2 PM"
+          }
+        ],
+        "extraction_mode": "offline",
+        "route": [
+          "calling_agent",
+          "detail_agent"
+        ]
+      },
+      "error": null,
+      "metadata": {},
+      "children": []
+    },
+    {
+      "id": "01a2bd78-bc2d-70ba-9dd4-5a84015dd5a5",
+      "trace_id": "01a2bd78-bc20-7e33-8c5f-5a4d39230f84",
+      "parent_run_id": "01a2bd78-bc20-7e33-8c5f-5a4d39230f84",
+      "name": "decision_agent",
+      "run_type": "chain",
+      "start_time": "2026-12-28T16:25:36.045300+00:00",
+      "end_time": "2026-12-28T16:25:36.045615+00:00",
+      "inputs": {
+        "visit": {
+          "visit_id": "V09",
+          "customer_id": "C09",
+          "customer_name": "Kavya",
+          "technician_id": "T3",
+          "slot": "14:00",
+          "appliance": "AC"
+        },
+        "call": {
+          "choice": "1",
+          "response": "AC ठंडा नहीं कर रहा; landmark: मंदिर के पास; 2 PM",
+          "case": null,
+          "suppressed": false
+        },
+        "call_choice": "confirm",
+        "messages": [
+          {
+            "speaker": "agent",
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "speaker": "agent",
+            "text": "Thank you. I'll collect a few details before confirming."
+          },
+          {
+            "speaker": "agent",
+            "text": "Please tell me the appliance problem, nearest landmark, and exact preferred time (09:00 / 11:00 / 14:00 / 16:00). Hindi or English is fine."
+          },
+          {
+            "speaker": "customer",
+            "text": "AC ठंडा नहीं कर रहा; landmark: मंदिर के पास; 2 PM"
+          }
+        ],
+        "route": [
+          "calling_agent",
+          "detail_agent"
+        ],
+        "details": {
+          "appliance_problem": "AC ठंडा नहीं कर रहा",
+          "landmark": "मंदिर के पास",
+          "preferred_slot": "14:00",
+          "intent": "confirm",
+          "urgent": false,
+          "ambiguous_time": false,
+          "question": null,
+          "language": "mixed"
+        },
+        "faq": {},
+        "extraction_mode": "offline"
+      },
+      "outputs": {
+        "outcome": {
+          "visit_id": "V09",
+          "customer_id": "C09",
+          "decision": "confirmed",
+          "reason": "Customer confirmed original time and supplied required details.",
+          "technician_id": "T3",
+          "slot": "14:00",
+          "human_handoff": false,
+          "opted_out": false,
+          "faq_answer": null
+        },
+        "route": [
+          "calling_agent",
+          "detail_agent",
+          "decision_agent"
+        ],
+        "messages": [
+          {
+            "speaker": "agent",
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "speaker": "agent",
+            "text": "Thank you. I'll collect a few details before confirming."
+          },
+          {
+            "speaker": "agent",
+            "text": "Please tell me the appliance problem, nearest landmark, and exact preferred time (09:00 / 11:00 / 14:00 / 16:00). Hindi or English is fine."
+          },
+          {
+            "speaker": "customer",
+            "text": "AC ठंडा नहीं कर रहा; landmark: मंदिर के पास; 2 PM"
+          },
+          {
+            "speaker": "agent",
+            "text": "Customer confirmed original time and supplied required details."
+          }
+        ]
+      },
+      "error": null,
+      "metadata": {},
+      "children": []
+    }
+  ]
+}
