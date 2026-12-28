@@ -2,29 +2,33 @@
 Default saves locally; --share posts two trace trees to your LangSmith workspace.
 The failure scenario is an explicitly injected model timeout, not an accidental error.
 """
-import argparse,json,os
+import argparse, asyncio, json, os
 from datetime import datetime,timezone
 from pathlib import Path
 from unittest.mock import patch
 from dotenv import load_dotenv
 load_dotenv()
-from langsmith import Client,tracing_context
+from langsmith import Client, NotFoundError, tracing_context
 from langsmith.run_trees import RunTree
 from voice_agent.fixtures import mock_visits
 from voice_agent.graph import build_graph
 from voice_agent.scheduler import Ledger
 from voice_agent.models import CallInput
 
+
 OUT=Path("artifacts/traces")
 OUT.mkdir(parents=True,exist_ok=True)
 
+
 def now(): return datetime.now(timezone.utc)
+
 
 def serialize(run):
     return {"id":str(run.id),"trace_id":str(run.trace_id),"parent_run_id":str(run.parent_run_id) if run.parent_run_id else None,
         "name":run.name,"run_type":run.run_type,"start_time":run.start_time.isoformat(),"end_time":run.end_time.isoformat() if run.end_time else None,
         "inputs":run.inputs,"outputs":run.outputs,"error":run.error,"metadata":run.extra.get("metadata",{}),
         "children":[serialize(child) for child in run.child_runs]}
+
 
 def trace_graph(scenario,client,project):
     v=mock_visits()[8]
@@ -57,6 +61,41 @@ def trace_graph(scenario,client,project):
         root.end(outputs=state)
     return root
 
+
+
+async def share_traces(client, project, roots):
+    # SmithDB v2 requires the actual project UUID and trace start time.
+    project_id = str((await client.aread_project(project_name=project)).id)
+    links = []
+    for scenario, root in roots:
+        run_id = str(root.id)
+        start = root.start_time.isoformat()
+        for attempt in range(8):
+            try:
+                await client.runs.retrieve(run_id, project_id=project_id, start_time=start)
+                break
+            except NotFoundError:
+                if attempt == 7:
+                    raise
+                await asyncio.sleep(3)
+        share = await client.runs.share.create(run_id, session_id=project_id, trace_id=run_id)
+        if not share.share_token:
+            raise RuntimeError("LangSmith did not return a share token")
+        for attempt in range(8):
+            public = await client.public.runs.query(share.share_token, selects=["ID", "NAME", "STATUS", "START_TIME"])
+            if any(str(item.id) == run_id for item in public.items):
+                break
+            if attempt == 7:
+                raise RuntimeError("Public trace not found after sharing")
+            await asyncio.sleep(3)
+        result = await client.runs.retrieve(run_id, project_id=project_id, start_time=start, selects=["SHARE_URL"])
+        if not result.share_url:
+            raise RuntimeError("Missing share URL")
+        links.append({"scenario": scenario, "url": str(result.share_url), "run_id": run_id})
+        (OUT / "share_links.json").write_text(json.dumps(links, indent=2))
+    return links
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--share",action="store_true"); args=p.parse_args()
     client=None
@@ -64,18 +103,18 @@ def main():
         if not os.getenv("LANGSMITH_API_KEY"): raise SystemExit("Set LANGSMITH_API_KEY locally in .env (never commit it).")
         client=Client()
     project=os.getenv("LANGSMITH_PROJECT","shramii-voice-agent")
-    links=[]
+    roots=[]
     for scenario in ("success","provider_failure"):
         root=trace_graph(scenario,client,project)
         (OUT/f"{scenario}.json").write_text(json.dumps(serialize(root),ensure_ascii=False,indent=2,default=str))
         print(scenario,"recorded",root.id,"error:",bool(root.error),"children:",len(root.child_runs))
         if args.share:
             root.post(exclude_child_runs=False)
-            client.flush()
-            client.read_run(root.id)  # Don't claim hosted upload without readback.
-            links.append({"scenario":scenario,"url":client.share_run(root.id),"run_id":str(root.id)})
-    if links:
-        (OUT/"share_links.json").write_text(json.dumps(links,indent=2))
-        print(json.dumps(links,indent=2))
-    else: print("Local LangSmith SDK trace trees saved; use --share for public links.")
+            roots.append((scenario, root))
+    if args.share:
+        client.flush()
+        print(json.dumps(asyncio.run(share_traces(client, project, roots)), indent=2))
+    else:
+        print("Local LangSmith SDK trace trees saved; use --share for public links.")
+
 if __name__=="__main__": main()
