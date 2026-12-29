@@ -57,7 +57,7 @@ Mongo query (mongosh):
     db.call_logs.find({"outcome.human_handoff": true},
                       {_id: 0, visit_id: 1, "outcome.reason": 1})
 
-**Verification boundary:** The cloud sandbox forbids local server sockets, so full network-server integration could not run here. The same PostgreSQL schema and SQL statements were executed with the actual PostgreSQL WASM engine (PGlite); the duplicate insert returned SQLSTATE 23505. Mongo persistence and query logic were exercised with mongomock (a test double, not a real Mongo server). Production driver code, Compose definitions and a real integration test are included. Run Docker commands before submitting if possible and capture actual server evidence. Never represent mock evidence as a server result.
+**Verification (updated after CI):** Initial local verification used the PostgreSQL WASM engine (PGlite) for schema/SQL checks, including duplicate-key SQLSTATE 23505, and mongomock for MongoDB persistence/query unit tests. Those are local test evidence, not network-server results. The subsequent [GitHub Actions validation run #2 on December 28, 2026](https://github.com/Sanskarsoni1213/RepairDesk-Voice-AI-Agent/actions/runs/52346917956) succeeded: Docker Compose started real PostgreSQL and MongoDB servers, the suite ran with `RUN_DB_TESTS=1` (22 tests passed), and the database-backed simulated call batch completed. The calls and customer records remained fictional; no actual telephony or production deployment was tested.
 
 ## LangSmith success/failure traces
 
@@ -65,7 +65,7 @@ Mongo query (mongosh):
 
 Two actual SDK RunTree traces of graph node updates are saved in artifacts/traces/ with timings, inputs, outputs, and failure reason. One normal confirmation; one deliberately injected model timeout where the graph safely queued a human. Local JSON files are not hosted trace links.
 
-For the required two shareable links:
+The hosted success and failure traces were supplied with the assignment submission. To reproduce shareable links:
 1. Sign in to [LangSmith](https://smith.langchain.com/), create a free workspace/project if needed, and generate an API key. Check plan and free allowance.
 2. In your local .env, set LANGSMITH_API_KEY and LANGSMITH_PROJECT=shramii-voice-agent. Do not paste secrets into chat.
 3. Run python -m scripts.trace_examples --share. It posts both mock traces, verifies readback, then writes artifacts/traces/share_links.json. Open both links to confirm.
@@ -98,7 +98,7 @@ Additional bilingual confirmation, reschedule success, FAQ known answer, missing
 - artifacts/pytest.txt, artifacts/run.json, artifacts/postgres_engine_evidence.json, artifacts/mongo_mock_evidence.json
 - artifacts/traces/, data/training_examples.jsonl
 - docs/review-guide.md — practice the 20-minute live review
-- Demo video: separate MP4 attachment. It uses the real deterministic run/evidence; replace with real DB evidence if available before submitting.
+- Demo video: separate MP4 attachment showing the deterministic simulation and local test evidence; real database-server verification was completed separately in [GitHub Actions run #2](https://github.com/Sanskarsoni1213/RepairDesk-Voice-AI-Agent/actions/runs/52346917956).
 
 ## Implementation notes
 - LangGraph conditional routing keeps the route explainable. LangChain prompt treats customer text as untrusted data; Pydantic enforces schema. RAG uses char n-gram TF-IDF over bilingual FAQ aliases, returns exact document text and source ID only when matched. Total repair cost is an explicit abstention.
