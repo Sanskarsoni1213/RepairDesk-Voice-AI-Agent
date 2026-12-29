@@ -19,7 +19,7 @@ Use this to understand and demonstrate your work. Do not memorize a fake claim: 
 - FIFO waiting list chooses explicitly freed matching slots. Waiting-list rows require manual confirmation before dispatch.
 - SQL composite PK (service_date, technician_id, slot) is a final guard independent of Python. Show duplicate insert SQLSTATE 23505. PostgreSQL normalized fixed fields, constraints, transactions. MongoDB flexible transcripts and evolving JSON.
 - Why advisory lock? Serialize replanning by day. If SQL succeeded and Mongo failed, retry same run ID upserts; production outbox/reconciliation. Real distributed scheduling requires transactional booking-version compare-and-set, not just in-memory ledger.
-- Explain difference: PGlite SQL engine check and mongomock unit test verified here; true server integration test requires Docker. Don't falsely claim it ran.
+- Explain the verification stages accurately: initial local checks used PGlite (real PostgreSQL WASM engine, not a network-server integration test) and mongomock (MongoDB test double). Later [GitHub Actions validation run #2](https://github.com/Sanskarsoni1213/RepairDesk-Voice-AI-Agent/actions/runs/52346917956) started real PostgreSQL and MongoDB through Docker Compose, enabled `RUN_DB_TESTS=1`, passed all 22 tests and completed the database-backed simulated call batch. Distinguish actual database servers from fictional calls and customer records; real telephony and production deployment were not implemented.
 
 ## 12–16 min — edge cases
 - 7 invalid → human; blank → no answer. 1 + not home → cancel. After lunch maybe → unclear; 11 AM occupied by all technicians → no override.
